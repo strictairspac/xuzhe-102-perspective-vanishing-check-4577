@@ -17,6 +17,11 @@ function choose(id: string) {
   note.value = ''
   error.value = ''
 }
+async function onSign() {
+  if (!run.value) return
+  const result = await workspace.sign(run.value.id, note.value)
+  error.value = result.error || result.warning
+}
 </script>
 
 <template>
@@ -34,7 +39,7 @@ function choose(id: string) {
           <p v-if="signed" class="signed-note">{{ signed.note }}<br /><small>{{ rowTime(signed.at) }}</small></p>
           <label v-else class="field"><span>交接说明</span><textarea v-model="note" rows="3" :disabled="app.state.role !== 'reviewer'" /></label>
           <div class="actions action-row">
-            <AppButton v-if="!signed" primary :disabled="app.state.role !== 'reviewer'" @click="error = workspace.sign(run.id, note)">{{ meta.handoff }}</AppButton>
+            <AppButton v-if="!signed" primary :disabled="app.state.role !== 'reviewer'" @click="onSign">{{ meta.handoff }}</AppButton>
             <AppButton :disabled="!signed || app.state.role === 'reader'" @click="exportHandoff(run, signed)">导出凭证</AppButton>
           </div>
           <p v-if="error" class="feedback" role="alert">{{ error }}</p>

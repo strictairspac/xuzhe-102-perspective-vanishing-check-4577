@@ -22,7 +22,8 @@
     "dev": "vite",
     "check": "vue-tsc --noEmit",
     "build": "npm run check && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --loader ./tests/ts-loader.mjs --test tests/concurrency.test.mjs"
   },
   "engines": {
     "node": "22.23.4"

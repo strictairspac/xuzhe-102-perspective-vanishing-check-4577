@@ -22,9 +22,10 @@ function choose(index: number) {
 function toggle(id: string) {
   excluded.value = excluded.value.includes(id) ? excluded.value.filter(value => value !== id) : [...excluded.value, id]
 }
-function submit() {
+async function submit() {
   const selected = app.state.items.filter(item => !excluded.value.includes(item.id)).map(item => item.id)
-  error.value = workspace.run(values.value, scenarios[scenarioIndex.value].name, selected)
+  const result = await workspace.run(values.value, scenarios[scenarioIndex.value].name, selected)
+  error.value = result.error || result.warning
 }
 </script>
 
